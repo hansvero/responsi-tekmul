@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi — DigiSafe</title>
+  <meta name="description" content="Uji ketahanan digitalmu melalui 6 skenario penipuan siber realistis di mockup layar smartphone DigiSafe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand" aria-label="Kembali ke Beranda DigiSafe">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/img/logo-digisafe.svg" alt="" />
+        </span>
+        <span class="brand-text">Digi<span>Safe</span></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="edukasi.html" class="nav-link">Edukasi &amp; Lab</a>
+        <a href="simulasi.html" class="nav-link is-active" aria-current="page">Simulasi</a>
+        <a href="tentang.html" class="nav-link">Tentang &amp; Kredit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== HALAMAN SIMULASI ==================== -->
+    <section id="page-simulasi" class="page is-active" aria-labelledby="sim-title">
+      <div class="page-container sim-container">
+        <!-- Tampilan Skenario Aktif (Split-Screen 2 Kolom) -->
+        <div id="sim-play-view" class="split-grid sim-split">
+          <!-- Sisi Kiri: Mockup Smartphone Realistis + Skor Real-Time -->
+          <div class="sim-left">
+            <div class="sim-left-top">
+              <span id="sim-context-badge" class="pill-badge">Skenario 1 • Pesan WhatsApp • Pagi</span>
+              <span id="sim-counter-pill" class="counter-pill">1 / 6</span>
+            </div>
+
+            <!-- Mockup Smartphone Interaktif -->
+            <div class="phone-stage">
+              <div class="phone-frame" aria-live="polite">
+                <div class="phone-statusbar">
+                  <span id="phone-time">09:41</span>
+                  <span class="phone-notch" aria-hidden="true"></span>
+                  <span class="phone-signals">5G • 92%</span>
+                </div>
+                <div id="phone-screen" class="phone-screen">
+                  <!-- Diisi dinamis oleh script.js sesuai skenario + komentar REPLACE WITH assets/img/scenario-X.svg -->
+                </div>
+                <div class="phone-homebar" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Skor Keamanan Digital Real-Time -->
+            <div class="score-panel">
+              <div class="score-panel-header">
+                <span class="score-label">Skor Keamanan Digital</span>
+                <strong id="score-value" class="score-value">0%</strong>
+              </div>
+              <div class="score-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-progressbar">
+                <div id="score-bar-fill" class="score-bar-fill" style="width: 0%;"></div>
+              </div>
+              <p id="score-status-hint" class="score-hint">Pilih tindakan paling aman di setiap skenario untuk menaikkan skor.</p>
+            </div>
+          </div>
+
+          <!-- Sisi Kanan: Pertanyaan, 3 Opsi A/B/C, 6 Titik Progres -->
+          <div class="sim-right">
+            <div class="sim-question-card">
+              <span id="sim-step-label" class="sim-step-label">Skenario 1 dari 6</span>
+              <h1 id="sim-title" class="sim-title">Memuat Skenario...</h1>
+              <p id="sim-question" class="sim-question"></p>
+
+              <div id="sim-options" class="options-list" role="group" aria-label="Pilihan Tindakan">
+                <!-- Diisi dinamis oleh script.js -->
+              </div>
+            </div>
+
+            <div class="sim-progress-footer">
+              <span class="progress-caption">Progres Skenario</span>
+              <div id="sim-dots" class="progress-dots" aria-label="Indikator 6 Skenario">
+                <!-- 6 titik progres diisi oleh script.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layar Hasil Akhir -->
+        <div id="sim-result-view" class="result-view is-hidden" aria-live="polite">
+          <div class="result-grid">
+            <!-- Kiri: Skor, Badge Kategori, Audio Narasi Hasil -->
+            <div class="result-score-card">
+              <span class="pill-badge">Simulasi Selesai • 6/6 Skenario</span>
+
+              <div class="score-ring-wrap">
+                <svg class="score-ring" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="score-ring-bg" cx="80" cy="80" r="64" />
+                  <circle id="result-ring-progress" class="score-ring-progress" cx="80" cy="80" r="64" />
+                </svg>
+                <div class="score-ring-center">
+                  <span id="result-score-number" class="result-score-number">0%</span>
+                  <span class="result-score-caption">Total Skor</span>
+                </div>
+              </div>
+
+              <div id="result-badge" class="result-badge">CYBER GUARDIAN</div>
+              <p id="result-desc" class="result-desc"></p>
+
+              <!-- Slot Pemutar Audio Narasi Hasil (assets/audio/narasi-hasil.mp3) -->
+              <button type="button" id="btn-result-narration" class="btn btn-secondary btn-full">
+                <svg id="res-narration-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg id="res-narration-stop" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                </svg>
+                <span id="res-narration-label">Putar Narasi Hasil Akhir</span>
+              </button>
+              <p id="res-narration-status" class="narration-status" aria-live="polite"></p>
+
+              <div class="result-actions">
+                <button type="button" id="btn-restart-sim" class="btn btn-primary">
+                  Ulangi Simulasi
+                </button>
+                <a href="edukasi.html" class="btn btn-secondary">
+                  Lihat Halaman Edukasi
+                </a>
+              </div>
+            </div>
+
+            <!-- Kanan: 3 Rekomendasi Keamanan Digital + Ringkasan -->
+            <div class="result-rec-card">
+              <h2 class="result-rec-title">3 Rekomendasi Keamanan Digital Untukmu</h2>
+              <div id="result-recommendations" class="rec-list">
+                <!-- Diisi dinamis oleh script.js -->
+              </div>
+
+              <div class="result-summary-strip">
+                <span class="summary-strip-label">Ringkasan Jawaban (S1–S6):</span>
+                <div id="result-summary-pills" class="summary-pills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== POP-UP MODAL FEEDBACK ==================== -->
+  <div id="feedback-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div id="modal-icon" class="modal-icon" aria-hidden="true"></div>
+        <span id="modal-score-delta" class="modal-delta">+17%</span>
+      </div>
+      <h2 id="modal-title" class="modal-title">Tindakan Tepat!</h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-footer">
+        <button type="button" id="btn-next-scenario" class="btn btn-primary btn-full">
+          Lanjut →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

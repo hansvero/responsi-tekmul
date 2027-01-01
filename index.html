@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSafe — Simulasi Literasi Digital &amp; Anti-Phishing</title>
+  <meta name="description" content="Web multimedia interaktif full-screen untuk melatih literasi digital dan kewaspadaan mahasiswa terhadap penipuan siber (SDGs 4: Quality Education)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand" aria-label="Kembali ke Beranda DigiSafe">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/img/logo-digisafe.svg" alt="" />
+        </span>
+        <span class="brand-text">Digi<span>Safe</span></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Beranda</a>
+        <a href="edukasi.html" class="nav-link">Edukasi &amp; Lab</a>
+        <a href="simulasi.html" class="nav-link">Simulasi</a>
+        <a href="tentang.html" class="nav-link">Tentang &amp; Kredit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== HALAMAN BERANDA ==================== -->
+    <section id="page-beranda" class="page is-active" aria-labelledby="hero-heading">
+      <div class="page-container home-layout">
+        <div class="split-grid home-split">
+          <!-- Kolom Kiri -->
+          <div class="home-left">
+            <div class="pill-badge">
+              <span class="tag-dot" aria-hidden="true"></span>
+              SDGs 4 • Quality Education &amp; Literasi Digital
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+              Apakah Kamu Cukup Aman di <span class="text-primary">Dunia Digital?</span>
+            </h1>
+            <p class="hero-desc">
+              Lewat simulasi layar HP dan Mini-Lab, DigiSafe mengajak mahasiswa belajar mengenali modus phishing, file <code>.apk</code> palsu, pencurian OTP, hingga hoaks sehari-hari.
+            </p>
+            <div class="hero-actions">
+              <a href="simulasi.html" class="btn btn-primary btn-lg">
+                <span>Mulai Simulasi</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <button type="button" id="btn-narration" class="btn btn-secondary btn-lg">
+                <svg id="narration-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg id="narration-icon-stop" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                </svg>
+                <span id="narration-label">Putar Narasi Pembuka</span>
+              </button>
+            </div>
+            <p id="narration-status" class="narration-status" aria-live="polite"></p>
+          </div>
+
+          <!-- Kolom Kanan: Ilustrasi Clean Flat SVG -->
+          <div class="home-right">
+            <div class="hero-visual-card">
+              <img class="hero-svg" src="assets/img/hero-digisafe.svg" alt="Ilustrasi Perisai Digital dan Smartphone Aman" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip 3 Fakta Singkat -->
+        <div class="facts-strip" aria-label="Fakta Singkat Keamanan Digital">
+          <article class="fact-card">
+            <div class="fact-icon fact-icon--danger" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="fact-body">
+              <h2>Phishing Jadi Pintu Masuk Utama</h2>
+              <p>Banyak kasus pembobolan akun berawal dari link palsu dan pesan yang sengaja bikin panik.</p>
+            </div>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-icon fact-icon--warning" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="fact-body">
+              <h2>Bahaya File .APK Asing</h2>
+              <p>Menginstal file <code>.apk</code> dari nomor tak dikenal bisa membuka akses SMS dan kode OTP ke pelaku.</p>
+            </div>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-icon fact-icon--safe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <div class="fact-body">
+              <h2>Bagian dari SDGs 4</h2>
+              <p>Pendidikan berkualitas di era sekarang juga berarti paham cara menjaga privasi dan menyaring informasi.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== SECTION 1: PENGANTAR MATERI (LITERASI DIGITAL & SDGs 4) ===== -->
+        <section class="learn-section" aria-labelledby="intro-material-heading">
+          <div class="learn-section-head">
+            <span class="pill-badge">Pengantar Materi</span>
+            <h2 id="intro-material-heading" class="learn-section-title">Literasi Digital &amp; SDGs 4</h2>
+          </div>
+          <div class="learn-intro-grid">
+            <article class="learn-card">
+              <h3>Apa Itu Literasi Digital?</h3>
+              <p class="learn-text">
+                Bisa memakai HP dan media sosial saja belum cukup. Literasi digital berarti kita paham cara menjaga data pribadi, sadar saat melihat modus penipuan online, dan terbiasa cek kebenaran info sebelum ikut menyebarkannya.
+              </p>
+            </article>
+
+            <article class="learn-card learn-card--sdg">
+              <h3>Kaitan dengan SDGs 4 (Quality Education)</h3>
+              <div class="sdg-targets">
+                <div class="sdg-target-item">
+                  <span class="sdg-code">Target 4.4</span>
+                  <p>Meningkatkan keterampilan teknologi informasi dan komunikasi (TIK) yang relevan dan aman bagi generasi muda &amp; mahasiswa.</p>
+                </div>
+                <div class="sdg-target-item">
+                  <span class="sdg-code">Target 4.7</span>
+                  <p>Membekali peserta didik dengan pengetahuan kewargaan digital yang kritis, beretika, dan bertanggung jawab di ruang siber.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== SECTION 2: BAGAIMANA PENIPUAN SIBER BEKERJA? (ALUR 3 TAHAP) ===== -->
+        <section class="learn-section" aria-labelledby="anatomy-heading">
+          <div class="learn-section-head">
+            <span class="pill-badge">Anatomi Serangan</span>
+            <h2 id="anatomy-heading" class="learn-section-title">Bagaimana Penipuan Siber Bekerja?</h2>
+            <p class="learn-section-sub">Kenali 3 tahap utama yang hampir selalu digunakan pelaku penipuan digital.</p>
+          </div>
+
+          <div class="attack-flow" role="list">
+            <article class="flow-step" role="listitem">
+              <span class="flow-badge flow-badge--warning">Tahap 1</span>
+              <h3>Bikin Panik atau Penasaran</h3>
+              <p>Pelaku mengirim pesan mendesak seperti undangan nikah, ancaman blokir akun, atau info beasiswa palsu.</p>
+            </article>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+
+            <article class="flow-step" role="listitem">
+              <span class="flow-badge flow-badge--blue">Tahap 2</span>
+              <h3>Korban Terjebak</h3>
+              <p>Karena terburu-buru, korban mengklik link palsu, menginstal file <code>.apk</code>, atau menyebutkan kode OTP.</p>
+            </article>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+
+            <article class="flow-step" role="listitem">
+              <span class="flow-badge flow-badge--danger">Tahap 3</span>
+              <h3>Akun &amp; Data Dibobol</h3>
+              <p>Pelaku masuk ke akun kampus, media sosial, hingga mengambil alih m-banking atau e-wallet.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== SECTION 3: KAMUS MINI KEAMANAN DIGITAL (ACCORDION INTERAKTIF) ===== -->
+        <section class="learn-section" aria-labelledby="glossary-heading">
+          <div class="learn-section-head">
+            <span class="pill-badge">Glosarium Interaktif</span>
+            <h2 id="glossary-heading" class="learn-section-title">Kamus Mini Keamanan Digital</h2>
+            <p class="learn-section-sub">Klik setiap istilah di bawah ini untuk membuka penjelasan ringkasnya.</p>
+          </div>
+
+          <div class="glossary-grid">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">Phishing</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Teknik penipuan yang menyamar sebagai pihak resmi (kampus, bank, atau instansi) lewat situs atau tautan palsu untuk mencuri username, password, dan data sensitif korban.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">Social Engineering (Rekayasa Sosial)</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Manipulasi psikologis yang memanfaatkan rasa panik, takut, atau tergesa-gesa agar korban secara sukarela memberikan informasi rahasia seperti kode OTP atau PIN.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">Malware (.APK)</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Perangkat lunak berbahaya berbentuk file instalasi Android (<code>.apk</code>) yang sering disamarkan sebagai undangan nikah atau resi paket untuk menyadap SMS dan notifikasi OTP di latar belakang.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">OTP (One-Time Password)</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Kode verifikasi sekali pakai (biasanya 4–6 digit via SMS/email) yang berfungsi sebagai kunci rahasia login atau transaksi. Pihak resmi tidak pernah meminta kode OTP dari pengguna.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">2FA (Two-Factor Authentication)</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Lapisan keamanan tambahan selain password (misalnya kode aplikasi autentikator atau verifikasi perangkat) sehingga akun tetap terlindungi meski password utama bocor.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span class="accordion-term">Man-in-the-Middle (Wi-Fi Publik)</span>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-body">
+                  Serangan penyadapan di mana pelaku menyusup di tengah koneksi Wi-Fi publik terbuka (tanpa sandi) untuk mencuri data login atau transaksi keuangan yang sedang dikirim.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SECTION 4: MULAI BELAJAR (NAVIGASI MATERI SEDERHANA) ===== -->
+        <section class="learn-section" aria-labelledby="start-learning-heading">
+          <div class="start-learning-card">
+            <div class="start-learning-head">
+              <span class="pill-badge">Mulai Belajar</span>
+              <h2 id="start-learning-heading" class="learn-section-title">Mau Mulai dari Mana?</h2>
+              <p class="learn-section-sub">Kamu bisa baca materi dan coba Mini-Lab dulu, atau langsung praktik lewat 6 skenario simulasi.</p>
+            </div>
+
+            <div class="learning-paths">
+              <a href="edukasi.html" class="path-card">
+                <span class="path-tag">Jalur A</span>
+                <div class="path-body">
+                  <h3>Materi &amp; Mini-Lab</h3>
+                  <p>Pelajari 4 modus penipuan lewat Flip Card, lalu coba cek link phishing dan tes kekuatan password.</p>
+                </div>
+                <span class="path-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="simulasi.html" class="path-card path-card--primary">
+                <span class="path-tag path-tag--blue">Jalur B</span>
+                <div class="path-body">
+                  <h3>Langsung Simulasi</h3>
+                  <p>Coba hadapi 6 kasus penipuan di tampilan HP tiruan dan lihat seberapa aman kebiasaan digitalmu.</p>
+                </div>
+                <span class="path-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="home-footer">
+          <p>DigiSafe • Media Pembelajaran Interaktif SDGs 4 (Quality Education)</p>
+          <p class="footer-ref-note">
+            Materi merujuk pada UN SDGs 4, Komdigi RI, BSSN, OJK, CISA, dan NIST —
+            <a class="ref-link" href="tentang.html#referensi-materi">Lihat Daftar Referensi</a>.
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

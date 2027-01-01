@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukasi &amp; Lab — DigiSafe</title>
+  <meta name="description" content="Pelajari 4 ancaman digital lewat Flip Card serta coba Mini-Lab Detektif Link Phishing dan Uji Kekuatan Password di DigiSafe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand" aria-label="Kembali ke Beranda DigiSafe">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/img/logo-digisafe.svg" alt="" />
+        </span>
+        <span class="brand-text">Digi<span>Safe</span></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="edukasi.html" class="nav-link is-active" aria-current="page">Edukasi &amp; Lab</a>
+        <a href="simulasi.html" class="nav-link">Simulasi</a>
+        <a href="tentang.html" class="nav-link">Tentang &amp; Kredit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== HALAMAN EDUKASI & MINI-LAB ==================== -->
+    <section id="page-edukasi" class="page is-active" aria-labelledby="edu-heading">
+      <div class="page-container edu-layout">
+        <div class="edu-top-bar">
+          <div>
+            <span class="pill-badge">Eksplorasi &amp; Praktik Langsung</span>
+            <h1 id="edu-heading" class="section-title">Edukasi Ancaman &amp; Mini-Lab Interaktif</h1>
+          </div>
+
+          <!-- Sub-Tabs agar Flip Card + 2 Mini-Lab muat rapi 1 layar -->
+          <div class="edu-tabs" role="tablist" aria-label="Mode Halaman Edukasi">
+            <button type="button" class="edu-tab is-active" role="tab" aria-selected="true" data-edu-tab="cards">
+              4 Flip Card Ancaman
+            </button>
+            <button type="button" class="edu-tab" role="tab" aria-selected="false" data-edu-tab="phishing-lab">
+              Detektif Link Phishing
+            </button>
+            <button type="button" class="edu-tab" role="tab" aria-selected="false" data-edu-tab="password-lab">
+              Uji Kekuatan Password
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 1: 4 FLIP CARDS CLEAN FLAT -->
+        <div id="edu-panel-cards" class="edu-panel is-active" role="tabpanel">
+          <div class="flip-grid">
+            <!-- Kartu 1: Phishing & Link Palsu -->
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu Edukasi Phishing dan Link Palsu">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="edu-svg-wrap edu-bg-blue">
+                    <img src="assets/img/edu-phishing.svg" alt="Ilustrasi Phishing dan Link Palsu" />
+                  </div>
+                  <span class="card-chip chip--blue">Kategori 01</span>
+                  <h2 class="edu-card-title">Phishing &amp; Link Palsu</h2>
+                  <p class="edu-card-summary">Situs tiruan yang memancing mahasiswa memasukkan NIM, password, atau data m-banking.</p>
+                  <span class="flip-hint">Klik / Hover untuk detail ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="back-header">
+                    <span class="card-chip chip--blue">Ciri-ciri Ancaman</span>
+                    <span class="flip-back-icon" aria-hidden="true">↺</span>
+                  </div>
+                  <ul class="edu-list">
+                    <li>Domain aneh (<code>.xyz</code>, <code>.top</code>), bukan <code>.ac.id</code> / <code>.go.id</code>.</li>
+                    <li>Bikin panik dengan batas waktu mepet, misal <em>"kuota habis jam 15.00"</em>.</li>
+                    <li>Meminta login akun kampus lewat pesan berantai.</li>
+                  </ul>
+                  <div class="tip-box">
+                    <strong>Tips Cepat:</strong> Cek URL sebelum klik &amp; konfirmasi lewat situs resmi kampus!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu 2: File Berbahaya (.APK) -->
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu Edukasi File Berbahaya APK">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="edu-svg-wrap edu-bg-red">
+                    <img src="assets/img/edu-apk.svg" alt="Ilustrasi File Berbahaya APK" />
+                  </div>
+                  <span class="card-chip chip--red">Kategori 02</span>
+                  <h2 class="edu-card-title">File Berbahaya (.APK)</h2>
+                  <p class="edu-card-summary">Aplikasi <em>malware</em> yang menyamar sebagai undangan nikah, resi paket, atau tagihan.</p>
+                  <span class="flip-hint">Klik / Hover untuk detail ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="back-header">
+                    <span class="card-chip chip--red">Ciri-ciri Ancaman</span>
+                    <span class="flip-back-icon" aria-hidden="true">↺</span>
+                  </div>
+                  <ul class="edu-list">
+                    <li>Dikirim nomor asing berformat <code>.apk</code>.</li>
+                    <li>Meminta izin akses SMS &amp; instalasi sumber luar.</li>
+                    <li>Menyadap SMS OTP m-banking diam-diam di latar belakang.</li>
+                  </ul>
+                  <div class="tip-box">
+                    <strong>Tips Cepat:</strong> Jangan pernah instal <code>.apk</code> dari chat. Blokir &amp; laporkan!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu 3: Keamanan Password & OTP -->
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu Edukasi Keamanan Password dan OTP">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="edu-svg-wrap edu-bg-green">
+                    <img src="assets/img/edu-password-otp.svg" alt="Ilustrasi Keamanan Password dan OTP" />
+                  </div>
+                  <span class="card-chip chip--green">Kategori 03</span>
+                  <h2 class="edu-card-title">Keamanan Password &amp; OTP</h2>
+                  <p class="edu-card-summary">Pengambilalihan akun akibat password lemah atau membocorkan 6 digit kode OTP.</p>
+                  <span class="flip-hint">Klik / Hover untuk detail ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="back-header">
+                    <span class="card-chip chip--green">Ciri-ciri Ancaman</span>
+                    <span class="flip-back-icon" aria-hidden="true">↺</span>
+                  </div>
+                  <ul class="edu-list">
+                    <li>Penelepon mengaku CS bank/e-wallet lalu meminta OTP.</li>
+                    <li>Password pendek (tanggal lahir / <code>12345678</code>) dipakai berulang.</li>
+                    <li>Tidak mengaktifkan Two-Factor Authentication (2FA).</li>
+                  </ul>
+                  <div class="tip-box">
+                    <strong>Tips Cepat:</strong> Jangan pernah kasih kode OTP ke siapa pun! Pakai password minimal 12 karakter + 2FA.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu 4: Hoaks & Wi-Fi Publik -->
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu Edukasi Hoaks dan Wi-Fi Publik">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="edu-svg-wrap edu-bg-amber">
+                    <img src="assets/img/edu-hoax-wifi.svg" alt="Ilustrasi Hoaks dan Wi-Fi Publik" />
+                  </div>
+                  <span class="card-chip chip--yellow">Kategori 04</span>
+                  <h2 class="edu-card-title">Hoaks &amp; Wi-Fi Publik</h2>
+                  <p class="edu-card-summary">Berita palsu berantai di grup chat dan risiko penyadapan di Wi-Fi kafe terbuka.</p>
+                  <span class="flip-hint">Klik / Hover untuk detail ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="back-header">
+                    <span class="card-chip chip--yellow">Ciri-ciri Ancaman</span>
+                    <span class="flip-back-icon" aria-hidden="true">↺</span>
+                  </div>
+                  <ul class="edu-list">
+                    <li>Pesan provokatif tanpa sumber + tulisan <em>"Sebarkan!"</em>.</li>
+                    <li>Wi-Fi publik terbuka rentan penyadapan (<em>MITM</em>).</li>
+                    <li>Mode Incognito tidak mengenkripsi trafik Wi-Fi publik.</li>
+                  </ul>
+                  <div class="tip-box">
+                    <strong>Tips Cepat:</strong> Cek fakta sebelum share &amp; pakai data seluler saat transaksi!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-footer">
+            <p>Ingin coba bedah link palsu atau uji kekuatan password secara langsung? Coba <strong>Mini-Lab</strong> di tab atas atau mulai simulasi.</p>
+            <div class="edu-footer-actions">
+              <button type="button" class="btn btn-secondary" data-jump-tab="phishing-lab">Buka Mini-Lab</button>
+              <a href="simulasi.html" class="btn btn-primary">Mulai Simulasi →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: MINI-LAB A — DETEKTIF LINK PHISHING -->
+        <div id="edu-panel-phishing-lab" class="edu-panel" role="tabpanel">
+          <div class="lab-card">
+            <div class="lab-header">
+              <div>
+                <span class="card-chip chip--red">Mini-Lab 01 • Click-to-Inspect</span>
+                <h2 class="lab-title">Detektif Link Phishing</h2>
+                <p class="lab-desc">Klik setiap segmen URL di bawah ini untuk membedah tanda bahaya pada tautan palsu.</p>
+              </div>
+              <div class="lab-progress-badge" id="url-inspect-count">0 / 4 Segmen Diperiksa</div>
+            </div>
+
+            <!-- Browser Bar Interaktif -->
+            <div class="url-browser-box">
+              <div class="url-browser-label">
+                <span class="win-dot win-dot--red"></span>
+                <span class="win-dot win-dot--amber"></span>
+                <span class="win-dot win-dot--green"></span>
+                <span class="url-browser-hint">Klik potongan URL di bawah ini untuk memeriksa:</span>
+              </div>
+              <div class="url-segments" role="group" aria-label="Segmen URL Phishing">
+                <button type="button" class="url-seg is-selected" data-seg="protocol">http://</button>
+                <button type="button" class="url-seg" data-seg="domain">beasiswa-kampus-gratis</button>
+                <button type="button" class="url-seg" data-seg="tld">.xyz</button>
+                <button type="button" class="url-seg" data-seg="path">/login</button>
+              </div>
+            </div>
+
+            <!-- Kotak Penjelasan Interaktif -->
+            <div class="url-inspector-grid">
+              <div id="url-inspect-panel" class="url-inspect-panel">
+                <div class="inspect-top">
+                  <span id="inspect-badge" class="card-chip chip--red">RISIKO TINGGI</span>
+                  <code id="inspect-part" class="inspect-code">http://</code>
+                </div>
+                <h3 id="inspect-title" class="inspect-title">Tidak Terenkripsi (Bukan HTTPS)</h3>
+                <p id="inspect-body" class="inspect-body">
+                  Protokol <strong>http://</strong> tidak mengenkripsi data yang kamu kirim. Situs resmi kampus atau bank modern selalu menggunakan <strong>https://</strong> dengan sertifikat keamanan valid.
+                </p>
+                <div id="inspect-safe" class="inspect-safe-tip">
+                  <strong>Tips Verifikasi:</strong> Bandingkan dengan domain resmi: <code>https://beasiswa.kampus.ac.id</code>
+                </div>
+              </div>
+
+              <div class="url-checklist-card">
+                <h3>Checklist Detektif URL</h3>
+                <ul class="inspect-checklist" id="inspect-checklist">
+                  <li data-check="protocol"><span class="chk-box">☐</span> Periksa protokol <code>http://</code></li>
+                  <li data-check="domain"><span class="chk-box">☐</span> Cek nama domain <code>beasiswa-kampus-gratis</code></li>
+                  <li data-check="tld"><span class="chk-box">☐</span> Curigai ekstensi <code>.xyz</code></li>
+                  <li data-check="path"><span class="chk-box">☐</span> Waspadai halaman <code>/login</code></li>
+                </ul>
+                <button type="button" class="btn btn-primary btn-full" data-jump-tab="password-lab">
+                  Lanjut ke Uji Password →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: MINI-LAB B — UJI KEKUATAN PASSWORD -->
+        <div id="edu-panel-password-lab" class="edu-panel" role="tabpanel">
+          <div class="lab-card">
+            <div class="lab-header">
+              <div>
+                <span class="card-chip chip--green">Mini-Lab 02 • Live Tester</span>
+                <h2 class="lab-title">Uji Kekuatan Password Secara Real-Time</h2>
+                <p class="lab-desc">Ketik contoh password (jangan pakai password aslimu) untuk melihat ketahanannya terhadap serangan <em>brute-force</em>.</p>
+              </div>
+              <div class="pw-presets">
+                <span>Coba cepat:</span>
+                <button type="button" class="preset-btn" data-pw="12345678">12345678</button>
+                <button type="button" class="preset-btn" data-pw="Budi2027">Budi2027</button>
+                <button type="button" class="preset-btn" data-pw="K4mpus#Aman!2027">K4mpus#Aman!2027</button>
+              </div>
+            </div>
+
+            <div class="pw-lab-grid">
+              <div class="pw-input-col">
+                <div>
+                  <label for="pw-tester-input" class="pw-label">Masukkan Password Uji Coba:</label>
+                  <div class="pw-input-wrap">
+                    <input type="text" id="pw-tester-input" class="pw-input" placeholder="Contoh: S4y4#Waspada2027" autocomplete="off" spellcheck="false" />
+                    <button type="button" id="pw-toggle-vis" class="btn btn-secondary pw-vis-btn" aria-label="Sembunyikan atau tampilkan password">Sembunyikan</button>
+                  </div>
+                </div>
+
+                <!-- Bar Kekuatan -->
+                <div class="pw-meter-box">
+                  <div class="pw-meter-head">
+                    <span>Status Kekuatan:</span>
+                    <strong id="pw-strength-label" class="pw-badge pw-badge--empty">BELUM DIISI</strong>
+                  </div>
+                  <div class="pw-bar-track">
+                    <div id="pw-bar-fill" class="pw-bar-fill" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Estimasi Waktu Retas -->
+                <div class="crack-time-card">
+                  <span class="crack-label">Estimasi Waktu Retas (Brute-Force)</span>
+                  <strong id="pw-crack-time" class="crack-value">—</strong>
+                </div>
+              </div>
+
+              <div class="pw-checks-col">
+                <h3>Checklist Syarat Password Kuat</h3>
+                <ul class="pw-checklist">
+                  <li id="chk-len" class="pw-chk-item"><span class="pw-chk-icon">✕</span> Minimal 12 karakter</li>
+                  <li id="chk-upper" class="pw-chk-item"><span class="pw-chk-icon">✕</span> Mengandung huruf besar (A–Z)</li>
+                  <li id="chk-num" class="pw-chk-item"><span class="pw-chk-icon">✕</span> Mengandung angka (0–9)</li>
+                  <li id="chk-sym" class="pw-chk-item"><span class="pw-chk-icon">✕</span> Mengandung simbol (!@#$%^&amp;*)</li>
+                </ul>
+                <a href="simulasi.html" class="btn btn-primary btn-full">
+                  Siap! Mulai Simulasi 6 Skenario →
+                </a>
+              </div>
+            </div>
+
+            <p class="lab-disclaimer">
+              Catatan: Estimasi waktu retas bersifat simulasi edukatif berdasarkan panjang dan kombinasi karakter. Materi keamanan digital merujuk pada UN SDGs 4, Komdigi RI, BSSN, OJK, CISA, dan NIST (<a class="ref-link" href="tentang.html#referensi-materi">Lihat Referensi</a>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

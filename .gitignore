@@ -1,0 +1,26 @@
+# OS & system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies & environment secrets
+node_modules/
+.env
+.env.*
+
+# Editor & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+.vscode/*
+!.vscode/settings.json
+
+# Large raw / backup video & editing project files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.prproj
+*.aep
+*.psd
